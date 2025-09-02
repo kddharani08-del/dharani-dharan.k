@@ -1,0 +1,248 @@
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot; /&gt;
+&lt;title&gt;Dharanidharan K — Problem-Solving &amp; Logical Thinking&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Problem-Solving &amp; Logical Thinking portfolio
+— interactive case studies, puzzles, and project breakdowns.&quot; /&gt;
+&lt;style&gt;
+:root{
+--bg:#f6f8fb;--card:#fff;--muted:#6b7280;--accent:#2563eb;--
+glass:rgba(255,255,255,0.6);
+--radius:14px; --maxw:1100px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe
+UI,Roboto,&#39;Helvetica Neue&#39;,Arial; margin:0; background:linear-
+gradient(180deg,#eef2ff,white); color:#0f172a}
+.wrap{max-width:var(--maxw);margin:32px auto;padding:28px}
+header{display:flex;gap:20px;align-items:center}
+.avatar{width:96px;height:96px;border-radius:18px;background:linear-
+gradient(135deg,#60a5fa,#7c3aed);display:flex;align-items:center;justify-
+content:center;color:white;font-weight:700;font-size:30px;box-shadow:0 6px 20px
+rgba(16,24,40,0.08)}
+h1{margin:0;font-size:22px}
+p.lead{margin:6px 0 0;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:28px}
+
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-
+shadow:0 6px 18px rgba(16,24,40,0.06)}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.proj{padding:14px;border-radius:12px;background:linear-
+gradient(180deg,rgba(37,99,235,0.04),rgba(37,99,235,0.02));cursor:pointer}
+.proj h3{margin:0 0 6px;font-size:16px}
+.proj p{margin:0;color:var(--muted);font-size:13px}
+
+/* Filters */
+.filters{display:flex;gap:8px;margin-bottom:10px}
+.chip{padding:6px 10px;border-radius:999px;background:var(--
+glass);cursor:pointer;font-size:13px}
+.chip.active{background:var(--accent);color:white}
+
+/* Sidebar */
+aside .section{margin-bottom:14px}
+.meta{display:flex;gap:8px;align-items:center}
+.meta strong{display:block}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px}
+.skill{background:#eef2ff;padding:8px 10px;border-radius:999px;font-size:13px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-
+content:center;background:rgba(2,6,23,0.4);z-index:60}
+.modal-inner{width:min(840px,94%);background:var(--card);padding:20px;border-
+radius:12px}
+.close{float:right;cursor:pointer;color:var(--muted)}
+
+/* Puzzle */
+
+.puzzle{display:flex;flex-direction:column;gap:8px}
+.input,button{padding:10px;border-radius:8px;border:1px solid #e6eef8}
+button{cursor:pointer;background:var(--accent);color:white;border:none}
+
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media (max-width:900px){.grid{grid-template-columns:1fr} .projects{grid-
+template-columns:1fr}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+&lt;div class=&quot;avatar&quot;&gt;DK&lt;/div&gt;
+&lt;div&gt;
+&lt;h1&gt;Dharanidharan K&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;Problem-Solving &amp; Logical Thinking — interactive case
+studies, puzzles, and real-world solutions using HTML/CSS/JS.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;grid&quot;&gt;
+&lt;main&gt;
+&lt;div class=&quot;card&quot;&gt;
+&lt;div style=&quot;display:flex;justify-content:space-between;align-items:center&quot;&gt;
+&lt;h2 style=&quot;margin:0&quot;&gt;Selected Projects&lt;/h2&gt;
+&lt;div style=&quot;font-size:13px;color:var(--muted)&quot;&gt;Filter &amp; explore&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;filters&quot; id=&quot;filters&quot;&gt;
+&lt;div class=&quot;chip active&quot; data-filter=&quot;all&quot;&gt;All&lt;/div&gt;
+&lt;div class=&quot;chip&quot; data-filter=&quot;algorithms&quot;&gt;Algorithms&lt;/div&gt;
+&lt;div class=&quot;chip&quot; data-filter=&quot;puzzles&quot;&gt;Puzzles&lt;/div&gt;
+&lt;div class=&quot;chip&quot; data-filter=&quot;case-studies&quot;&gt;Case Studies&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;projects&quot; id=&quot;projects&quot;&gt;
+
+&lt;div class=&quot;proj&quot; data-type=&quot;algorithms&quot; data-title=&quot;Pathfinder Visualizer&quot;&gt;
+&lt;h3&gt;Pathfinder Visualizer&lt;/h3&gt;
+&lt;p&gt;Interactive Dijkstra &amp; A* visualizer with step-by-step explanation and
+complexity notes.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;proj&quot; data-type=&quot;puzzles&quot; data-title=&quot;Logic Grid Solver&quot;&gt;
+&lt;h3&gt;Logic Grid Solver&lt;/h3&gt;
+&lt;p&gt;Constraint-based solver demo — translate verbal puzzles into logic
+constraints and solve.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;proj&quot; data-type=&quot;case-studies&quot; data-title=&quot;Supply Chain
+Optimization&quot;&gt;
+&lt;h3&gt;Supply Chain Optimization&lt;/h3&gt;
+&lt;p&gt;Case study showing greedy/DP tradeoffs used to reduce shipping costs
+by simulation.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;proj&quot; data-type=&quot;algorithms&quot; data-title=&quot;Scheduling Heuristics&quot;&gt;
+&lt;h3&gt;Scheduling Heuristics&lt;/h3&gt;
+
+&lt;p&gt;Comparing greedy, local search and simulated annealing for task
+scheduling problems.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot; style=&quot;margin-top:14px&quot;&gt;
+&lt;h2 style=&quot;margin-top:0&quot;&gt;Try a quick puzzle&lt;/h2&gt;
+&lt;div class=&quot;puzzle&quot;&gt;
+&lt;div id=&quot;puzzleText&quot;&gt;There are 3 boxes: A, B, C. One contains a prize.
+Clues: &quot;A is empty&quot; is false. &quot;B is empty&quot; is true. Which box has the prize?&lt;/div&gt;
+&lt;input id=&quot;puzzleAnswer&quot; class=&quot;input&quot; placeholder=&quot;Type A, B or C&quot; /&gt;
+&lt;div style=&quot;display:flex;gap:8px&quot;&gt;&lt;button
+id=&quot;checkBtn&quot;&gt;Check&lt;/button&gt;&lt;button id=&quot;hintBtn&quot;
+style=&quot;background:white;color:var(--accent);border:1px solid
+#e6eef8&quot;&gt;Hint&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;puzzleResult&quot; style=&quot;color:var(--muted);font-size:14px;margin-
+top:8px&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;/main&gt;
+
+&lt;aside&gt;
+&lt;div class=&quot;card section&quot;&gt;
+&lt;h3 style=&quot;margin:0 0 8px 0&quot;&gt;About&lt;/h3&gt;
+&lt;p style=&quot;margin:0 0 6px 0;color:var(--muted)&quot;&gt;I design algorithms, write clear
+reasoning-based explanations, and build interactive demos that make logical thinking
+accessible.&lt;/p&gt;
+&lt;div style=&quot;margin-top:10px&quot; class=&quot;meta&quot;&gt;&lt;strong&gt;Role:&lt;/strong&gt;&lt;span
+style=&quot;color:var(--muted)&quot;&gt;Problem Solver, Developer&lt;/span&gt;&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;card section&quot;&gt;
+&lt;h3 style=&quot;margin:0 0 8px 0&quot;&gt;Skills&lt;/h3&gt;
+&lt;div class=&quot;skill-list&quot;&gt;
+&lt;div class=&quot;skill&quot;&gt;Algorithms&lt;/div&gt;
+&lt;div class=&quot;skill&quot;&gt;Constraint Solving&lt;/div&gt;
+&lt;div class=&quot;skill&quot;&gt;JS Prototyping&lt;/div&gt;
+&lt;div class=&quot;skill&quot;&gt;Complexity Analysis&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card section&quot;&gt;
+&lt;h3 style=&quot;margin:0 0 8px 0&quot;&gt;Contact&lt;/h3&gt;
+&lt;p style=&quot;margin:0;color:var(--muted)&quot;&gt;Email: dharanid@example.com&lt;/p&gt;
+&lt;/div&gt;
+&lt;/aside&gt;
+&lt;/div&gt;
+
+&lt;footer class=&quot;card&quot; style=&quot;margin-top:18px&quot;&gt;Want this as a printable one-page
+summary? Use your browser Print → Save as PDF.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;modal&quot; id=&quot;modal&quot;&gt;
+&lt;div class=&quot;modal-inner&quot;&gt;
+&lt;div class=&quot;close&quot; id=&quot;modalClose&quot;&gt;✕&lt;/div&gt;
+&lt;div id=&quot;modalContent&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// Simple filter interaction
+const chips = document.querySelectorAll(&#39;.chip&#39;);
+const projects = document.querySelectorAll(&#39;.proj&#39;);
+chips.forEach(c=&gt;c.addEventListener(&#39;click&#39;,()=&gt;{
+chips.forEach(x=&gt;x.classList.remove(&#39;active&#39;));
+c.classList.add(&#39;active&#39;);
+const f = c.dataset.filter;
+projects.forEach(p=&gt;{
+p.style.display = (f===&#39;all&#39; || p.dataset.type===f)?&#39;block&#39;:&#39;none&#39;;
+});
+}));
+
+// Open project modal with auto-generated content
+const modal = document.getElementById(&#39;modal&#39;);
+const modalContent = document.getElementById(&#39;modalContent&#39;);
+const modalClose = document.getElementById(&#39;modalClose&#39;);
+document.getElementById(&#39;projects&#39;).addEventListener(&#39;click&#39;, e=&gt;{
+const proj = e.target.closest(&#39;.proj&#39;);
+if(!proj) return;
+const title = proj.dataset.title || proj.querySelector(&#39;h3&#39;).innerText;
+modalContent.innerHTML = `&lt;h2 style=&quot;margin-top:0&quot;&gt;${title}&lt;/h2&gt;&lt;p
+style=&quot;color:var(--muted)&quot;&gt;Project summary and interactive demo placeholder.
+Steps: problem statement → approach → complexity → demo → lessons
+learned.&lt;/p&gt;&lt;pre style=&quot;background:#f8fafc;padding:10px;border-
+radius:8px;color:#0f172a&quot;&gt;// Pseudocode example for ${title}\nfunction
+solve(input){\n // step 1: parse\n // step 2: reduce constraints\n // step 3:
+search/heuristic\n}\n&lt;/pre&gt;`;
+modal.style.display=&#39;flex&#39;;
+});
+
+modalClose.addEventListener(&#39;click&#39;,()=&gt;modal.style.display=&#39;none&#39;);
+modal.addEventListener(&#39;click&#39;,e=&gt;{ if(e.target===modal)
+modal.style.display=&#39;none&#39; });
+
+// Puzzle logic (work out carefully step-by-step reasoning)
+// Puzzle: &quot;A is empty&quot; is false -&gt; A is not empty. &quot;B is empty&quot; is true -&gt; B is empty.
+So prize must be in A or C; since A not empty, prize is in A.
+document.getElementById(&#39;checkBtn&#39;).addEventListener(&#39;click&#39;,()=&gt;{
+const ans =
+(document.getElementById(&#39;puzzleAnswer&#39;).value||&#39;&#39;).trim().toUpperCase();
+const result = document.getElementById(&#39;puzzleResult&#39;);
+if(!ans){ result.innerText=&#39;Please enter A, B or C.&#39;; return }
+if([&#39;A&#39;,&#39;B&#39;,&#39;C&#39;].indexOf(ans)===-1){ result.innerText=&#39;Answer must be A, B or C.&#39;;
+return }
+const correct = &#39;A&#39;;
+if(ans===correct){ result.innerText=&#39;Correct — the prize is in box A. (Explanation:
+&quot;A is empty&quot; is false so A contains the prize; &quot;B is empty&quot; is true so B is empty,
+leaving A as the prize.)&#39; }
+else{ result.innerText=&#39;Not quite — try reasoning from the truth values: &quot;A is
+empty&quot; is false, &quot;B is empty&quot; is true.&#39; }
+});
+document.getElementById(&#39;hintBtn&#39;).addEventListener(&#39;click&#39;,()=&gt;{
+document.getElementById(&#39;puzzleResult&#39;).innerText = &#39;Translate the clue truth-
+values into whether boxes are empty or not: a false statement means the opposite of
+its words.&#39;
+});
+
+// Small UX: keyboard shortcut to open print (P)
+window.addEventListener(&#39;keydown&#39;, e=&gt;{ if(e.key.toLowerCase()===&#39;p&#39; &amp;&amp;
+(e.ctrlKey||e.metaKey)) { e.preventDefault(); window.print(); } });
+&lt;/script&gt;
+&lt;/body&gt;
